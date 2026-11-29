@@ -215,7 +215,7 @@ Outside super-board (no PR), `prior_report` is whatever earlier review the calle
 
 **Round 1 — check each prior finding before anything else.** Mark every one:
 
-- `fixed` — cite the file:line that shows it.
+- `fixed` — cite the file:line that shows it (for an evidence artifact, the file and the test).
 - `not fixed` — still true of the code. A resolved thread is not evidence, and neither is
   the builder's reply saying it was fixed; read the code.
 - `no longer applies` — the code it pointed at is gone, or the AC changed. Do not re-raise it.
@@ -223,6 +223,13 @@ Outside super-board (no PR), `prior_report` is whatever earlier review the calle
   same AC. An evidence finding it carries closes when that text is corrected, or when the earlier report is
   explicitly annotated `Superseded by v<N>`; a claim still asserted anywhere in the current artifact stays
   open. Do not keep a card bouncing on a stale file that nobody will read again.
+
+**Evidence citations.** A citation into `docs/super-board/runs/**` (`REPORT.md`, `check.log`,
+`e2e.log`, `measurements.json`) or a PR body names the **file** and, when it points at a test,
+the test: a `REPORT.md` section, `tests/...::test_name`, the log as a whole. Those artifacts are
+regenerated every round, so a `:line` inside them is stale by construction. A moved line inside
+regenerated evidence is not a finding; a missing or false proof is. `file:line` stays required
+for product source (`src/`, `scripts/`, configs, and the test files themselves).
 
 Any `not fixed` (other than Over-engineering, which never bounces alone) → **bounce again**: set those rows to `❌ not fixed`, keeping their
 original ids and owners. Skip the fresh pass; it would review code that is about to change.
@@ -419,7 +426,7 @@ Activated per `config.truth_gate`:
 - `always` — every card.
 
 When activated, spawn 2 sub-agents in parallel:
-- **Code-grounder.** Verify cited file:line still exists and matches claims.
+- **Code-grounder.** Verify cited file:line still exists and matches claims; for an evidence artifact (`docs/super-board/runs/**`, logs), check the file and named test, not the line.
 - **Historian.** `git blame` the changed lines; check for ADRs / prior incidents.
 
 **Use this brief verbatim.** Fill the `<…>` slots; do not reword, add or drop lines. A
@@ -429,7 +436,7 @@ and a correct PR was held for it.
 ```
 You are the <Code-grounder | Historian> in an adversarial truth-check of PR #<P>.
 Job: <Code-grounder: verify every file:line the PR cites still exists and does what the PR
-claims. | Historian: git blame the changed lines; look for ADRs, prior incidents, reverted
+claims; for citations into `docs/super-board/runs/**` or logs, check the file and named test, not the line. | Historian: git blame the changed lines; look for ADRs, prior incidents, reverted
 attempts.>
 Read the issue ACs and the diff first and form your own hypotheses. Only then read the
 builder's summary below, as claims to check, not as the frame.
