@@ -298,6 +298,14 @@ dispatch_lane build 7
         self.env['SB_GITHUB_READ_STRICT'] = '1'
         self.assertEqual(self.read([{'out': '[]'}], 'object').returncode, 79)
 
+    def test_unknown_json_field_is_the_callers_error(self):
+        # 2026-11-29: `pr view --json locked` (not a field) retried and halted a review.
+        r = self.read([{'rc': 1, 'err': 'Unknown JSON field: "locked"\nAvailable fields:\n  additions'}], 'json',
+                      ['pr', 'view', '79', '--json', 'state,locked'])
+        self.assertEqual(r.returncode, 64, r.stderr)
+        self.assertEqual(self.log.read_text(), '1')
+        self.assertFalse(self.halt.exists())
+
     def test_slurp_with_jq_is_the_callers_usage_error(self):
         # 2026-11-28: gh rejects --slurp with --jq; the double space after
         # "Usage:" defeated the old detector and the read halted the wave.
