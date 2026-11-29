@@ -145,7 +145,8 @@ def permanent_error(text):
 def usage_error(text):
     """The caller's command is malformed; retrying cannot fix it."""
     return re.search(r'(?m)^\s*Usage:\s+gh\b|--paginate`? required when passing|'
-                     r'`?--slurp`? option is not supported|unknown (?:flag|shorthand flag)', text) is not None
+                     r'`?--slurp`? option is not supported|unknown (?:flag|shorthand flag)|Unknown JSON field',
+                     text) is not None
 
 
 def require(condition, why):
