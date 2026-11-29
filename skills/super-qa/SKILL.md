@@ -490,6 +490,8 @@ Builder's reasoning.
 1. **Ledger.** Every AC → the asserting `file:line` at unit, component and e2e, or `none`,
    or `n/a: <reason>`. Fill the unit column for all ACs first, then component, then e2e.
    A test that runs the code but asserts nothing about the AC is `none`.
+   Cite tests as `path::test_name` and your own reports/logs by file; a `:line` inside
+   `docs/super-board/runs/**` is stale by construction and is never a finding.
 2. **Edge cases.** For each changed input or branch, mark each class pinned (`file:line`),
    gap (exact witness value, never "consider edge cases") or n/a: boundaries (limit−1 /
    limit / limit+1; 0 vs null vs empty), money and dates (rounding, timezone shift, month
